@@ -1,10 +1,19 @@
 # Story: Deploy service using OSM full installation
 
-## Start VM
+## Start VM and Prepare Demo
 
 Login with `sonata/sonata`.
 
-## View service descriptors
+Click `Cancel` in the `System program problem detected` dialog (caused by outdated VM, nothing important).
+
+### Ensure Connectivity
+
+You have to set the route to be able to access the OSM launchpad (do on host):
+```
+sudo demo/osm/set_route.sh
+```
+
+### Open the used Service and VNF Descriptors
 ```sh
 # NSD
 mousepad demo/osm/pkggen/demo_nsd/demo_nsd.yaml
@@ -15,31 +24,16 @@ mousepad demo/osm/pkggen/l4fw/l4fw_vnfd.yaml
 mousepad demo/osm/pkggen/proxy/proxy_vnfd.yaml
 ```
 
-## Environment setup
+
+## Demo storyboard
+
+### Start the emulator
 
 ```sh
 # start emulator
 sudo python demo/demo_topology.py
 ```
-
-OSM is already installed and running inside an lxc container:
-```sh
-lxc list
-lxc exec osmr2 -- bash
-lxc list
-```
-
-Logs:
-```sh
-less /var/log/osm/openmano.log
-```
-
-You have to set the route to be able to access the OSM launchpad (do on host):
-```
-demo/osm/set_route.sh
-```
-
-## Demo storyboard
+**Keep terminal window open!**
 
 ### Open OSM Dashboard
 
@@ -73,6 +67,8 @@ You can re-pack the descriptors with `./pack.sh` in the `pkggen` folder.
 
 ### Start Monitoring
 
+(additional Terminal Tab/Window)
+
 ```sh
 # start son-monitor
 sudo son-monitor init
@@ -87,14 +83,24 @@ sudo son-monitor init stop
 ### Use the service
 
 ```sh
-# full downlaod of video file
-curl -x http://172.17.0.4:3128 20.0.0.2:8899/bunny.mp4 > /dev/null
-
 # open browser and access the service through the proxy VNF
 demo/scripts/open_service_with_proxy.py &
 
 # or click "Chromium Web Browser w. Proxy" on Desktop to visit "CatTube" and watch the video
 ```
+
+Alternative:
+```sh
+# full downlaod of video file
+curl -x http://172.17.0.4:3128 20.0.0.2:8899/bunny.mp4 > /dev/null
+```
+
+### Done
+
+## Attention:
+Graceful shutdown of the service is not possible. To restart the VM do the following:
+
+TODO
 
 ## Setup helper
 Already performend, not needed for demo, just for documentation!
@@ -107,4 +113,17 @@ openmano datacenter-create pop1 http://172.0.0.101:6003/v2.0 --type openstack --
 openmano datacenter-create pop2 http://172.0.0.101:6004/v2.0 --type openstack --description "osm-pop2"
 openmano datacenter-attach pop1 --user=username --password=password --vim-tenant-name=tenantName
 openmano datacenter-attach pop2 --user=username --password=password --vim-tenant-name=tenantName
+```
+
+## Debugging
+OSM is already installed and running inside an lxc container:
+```sh
+lxc list
+lxc exec osmr2 -- bash
+lxc list
+```
+
+Logs:
+```sh
+less /var/log/osm/openmano.log
 ```
