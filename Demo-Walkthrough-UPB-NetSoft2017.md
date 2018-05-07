@@ -74,6 +74,7 @@ demo/osm/pkggen/demo_nsd.tar.gz
 * Select instance name and target PoP(s)
 * `LAUNCH`
 * (Attention: The GUI will stay in `Finished instantiation of 3 VNFs` state. However, the service is fully deployed on the emulator. Reason might by the missing cloud init and management functionalities.)
+* Switch to the `emulator dashboard` to show the started service
 
 ### Start Monitoring
 
@@ -99,7 +100,7 @@ demo/scripts/open_service_with_proxy.py &
 # or click "Chromium Web Browser w. Proxy" on Desktop to visit "CatTube" and watch the video
 ```
 
-Alternative:
+Alternative (if the interactive Video service does not work):
 ```sh
 # full downlaod of video file
 curl -x http://172.17.0.4:3128 20.0.0.2:8899/bunny.mp4 > /dev/null
@@ -110,7 +111,10 @@ curl -x http://172.17.0.4:3128 20.0.0.2:8899/bunny.mp4 > /dev/null
 ## Attention:
 Graceful shutdown of the service is not possible. To restart the VM do the following:
 
-TODO
+1. Shutdown al browser windows
+2. Execute `sudo son-monitor init stop`
+3. Do a `containernet> exit` in the emulator window (hit enter first, if `containernet>` is not shown)
+4. reboot the VM
 
 ## Setup helper
 Already performend, not needed for demo, just for documentation!
