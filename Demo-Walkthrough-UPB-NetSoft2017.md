@@ -1,5 +1,9 @@
 # Story: Deploy service using OSM full installation
 
+## Start VM
+
+Login with `sonata/sonata`.
+
 ## View service descriptors
 ```sh
 # NSD
