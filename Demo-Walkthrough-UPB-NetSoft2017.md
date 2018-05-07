@@ -16,12 +16,12 @@ sudo demo/osm/set_route.sh
 ### Open the used Service and VNF Descriptors
 ```sh
 # NSD
-mousepad demo/osm/pkggen/demo_nsd/demo_nsd.yaml
+mousepad demo/osm/pkggen/demo_nsd/demo_nsd.yaml &
 
 # VNFD(s)
-mousepad demo/osm/pkggen/http/http_vnfd.yaml
-mousepad demo/osm/pkggen/l4fw/l4fw_vnfd.yaml
-mousepad demo/osm/pkggen/proxy/proxy_vnfd.yaml
+mousepad demo/osm/pkggen/http/http_vnfd.yaml &
+mousepad demo/osm/pkggen/l4fw/l4fw_vnfd.yaml &
+mousepad demo/osm/pkggen/proxy/proxy_vnfd.yaml &
 ```
 
 
