@@ -35,15 +35,25 @@ sudo python demo/demo_topology.py
 ```
 **Keep terminal window open!**
 
-### Open OSM Dashboard
+### Open Dashboards
+
+Open Chrome (Desktop).
+
+#### OSM Launchpad
 
 Use Chrome and browse to `https://10.87.78.189:8443` (you may need to accept the unsecure certificate!).
 
 Login: User = `admin` Password = `admin`
 
+#### Emulator Dashboard
+
+Browse to: `http://127.0.0.1:5001/dashboard/index_upb.html`
+
 ### On-board service
 
-You can onboard the service by dragging the VNFD and NSD packages to the left bar of the GUI:
+(This is optional since the VNFDs and NSDs are already on-boarded in the shipped VM. You have to delete them first if you want to on-board them again.)
+
+You can onboard the service by dragging the VNFD and NSD packages to the left bar of the OSM Launchpad. To do so, open the tab `Catalog` of OSM Launchpad and drag an drop:
 
 ```
 # VNFD packages
@@ -54,7 +64,7 @@ demo/osm/pkggen/proxy.tar.gz
 demo/osm/pkggen/demo_nsd.tar.gz
 ```
 
-You can re-pack the descriptors with `./pack.sh` in the `pkggen` folder.
+
 
 ### Instanitate service
 
