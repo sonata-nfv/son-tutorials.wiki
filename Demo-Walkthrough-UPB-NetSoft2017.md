@@ -111,10 +111,11 @@ curl -x http://172.17.0.4:3128 20.0.0.2:8899/bunny.mp4 > /dev/null
 ## Attention:
 Graceful shutdown of the service is not possible. To restart the VM do the following:
 
-1. Shutdown al browser windows
-2. Execute `sudo son-monitor init stop`
-3. Do a `containernet> exit` in the emulator window (hit enter first, if `containernet>` is not shown)
-4. reboot the VM
+1. Go to OSM Launchpad, click on NS instance, click on the `Trashbin` icon on the right to terminate the service.
+1. Shutdown all browser windows
+1. Execute `sudo son-monitor init stop`
+1. Do a `containernet> exit` in the emulator window (hit enter first, if `containernet>` is not shown)
+1. reboot the VM
 
 ## Setup helper
 Already performend, not needed for demo, just for documentation!
