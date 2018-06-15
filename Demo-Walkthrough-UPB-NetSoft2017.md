@@ -47,10 +47,8 @@ Browse to: `http://127.0.0.1:5001/dashboard/index_upb.html`
 ```sh
 # start son-monitor
 sudo son-monitor init
-# monitor service
+# activate monitoring of running service
 sudo son-monitor msd -f demo/osm/msd-osm-gui.yml
-# (stop monitoring)
-sudo son-monitor init stop
 
 # open Chrome browser and use the bookmarks to navigate to Grafana dashboard
 ```
